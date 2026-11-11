@@ -25,7 +25,7 @@ internal static class TranslationGlyph {
     {
         if (!first)
         {
-            HexIndex bowl = part.InFrontBy(TranslationBowl);
+            HexIndex bowl = part.GlobalPosFromLocal(TranslationBowl);
             if (!sim.FindAtom(bowl).GetOrDefault(out AtomReference bowlAtom))
             { //empty bowl
                 return false;

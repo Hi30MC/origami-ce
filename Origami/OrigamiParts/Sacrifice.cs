@@ -6,9 +6,7 @@ using OrigamiUtil;
 namespace OrigamiParts;
 
 internal static class SacrificeGlyph {
-
-    public static readonly HexIndex SacrificeArm = new(0, 0);
-    public static readonly HexIndex SacrificeIO = new(1, 0);
+    public static readonly HexIndex SacrificeIO = new(0, 0);
     public static readonly Texture SacrificeBase = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/double_base");
     public static readonly string SacrificeStateField = "origami_sacrifice_state";
     public static readonly string SacrificeStateCycle = "origami_sacrifice_cycle";
@@ -55,7 +53,7 @@ internal static class SacrificeGlyph {
         }
 
         // currState: has an atom over top of it (or is about to have one above) -> false (open)
-        HexIndex key = part.InFrontBy(SacrificeIO);
+        HexIndex key = part.GlobalPosFromLocal(SacrificeIO);
         state.CurrState = !pss.isProcessing; // if we are about to spit a Hom., default is false (open), else true (closed)
 
         // forces false if any one-atom molecules are over the IO
@@ -89,8 +87,7 @@ internal static class SacrificeGlyph {
         Vector2 centre = SacrificeBase.GetHalfSizeRounded();
         renderer.RenderBase(SacrificeBase, new Vector2(-1, -1), centre, 0f);
 
-        // draw arm, todo: change to indicator
-        renderer.RenderRotating(Assets.textures.parts.piston.hub, SacrificeArm, Vector2.Zero);
+        // todo: change to indicator
         // byte MorsCount = state.MorsCount;
 
         // underiris
@@ -122,7 +119,7 @@ internal static class SacrificeGlyph {
 
     public static bool OnCyle(Sim sim, Part part, PartSimState pss, GlyphRecipe recipe, bool first)
     {
-        HexIndex io = part.InFrontBy(SacrificeIO);
+        HexIndex io = part.GlobalPosFromLocal(SacrificeIO);
 
         // init dyn
         var pss_dyn = new DynamicData(pss);

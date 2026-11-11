@@ -55,7 +55,7 @@ internal static class HighRegenerationGlyph {
     {
         if (first)
         {
-            HexIndex iris = part.InFrontBy(HighRegenerationOutput);
+            HexIndex iris = part.GlobalPosFromLocal(HighRegenerationOutput);
 
             if (sim.FindAtom(iris).HasValue())
             { //iris full

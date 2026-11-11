@@ -2,6 +2,7 @@ using OrigamiParts;
 using Quintessential;
 using OrigamiUtil;
 using static Quintessential.PartCycleDelegate;
+using Quintessential.Logging;
 
 namespace Origami;
 
@@ -10,14 +11,14 @@ internal class Origami : QuintessentialMod {
     public static Origami Instance { get; }
 
     public override void Load() {
-        Logger.Log("Origami: Paper ready to fold!");
+        Instance.Log.Log(LogLevel.Info, "Origami: Paper ready to fold!");
     }
 
     public override void LoadContent() {
         Atoms.LoadAtoms();
         Parts.AddPartTypes();
         Wheels.AddWheelTypes();
-        Logger.Log("Origami: One thousand cranes folded!");
+        Instance.Log.Log(LogLevel.Info, "Origami: One thousand cranes folded!");
     }
     public override void LoadCompatContent() {
         bool NeuvolicsLoaded = QuintessentialLoader.IsModPresent("neuvolics");
@@ -33,24 +34,24 @@ internal class Origami : QuintessentialMod {
         }
         if (NeuvolicsLoaded)
         {
-            Logger.Log("Origami: Found Neuvolics");
+            Instance.Log.Log(LogLevel.Info, "Origami: Found Neuvolics");
             ImportManager.ImportNeuvolics();
             Parts.Translation.description = Translations.Translate("Translates between orineuvolic pairs");
         }
         if (SennmetalsLoaded)
         {
-            Logger.Log("Origami: Found Sennmetals");
+            Instance.Log.Log(LogLevel.Info, "Origami: Found Sennmetals");
             ImportManager.ImportSennmetals();
             Parts.Translation.description = Translations.Translate("Translates between orisennmetallic pairs");
         }
         if (NeuvolicsLoaded && SennmetalsLoaded) Parts.Translation.description = Translations.Translate("Translates between orisenneuvolic pairs");
         GlyphLUT.GenerateLUTs();
-        Logger.Log("Origami: Paper types diversified.");
+        Instance.Log.Log(LogLevel.Info, "Origami: Paper types diversified.");
     }
     public override void FinaliseContent() { }
 
     public override void PostLoad() { }
     public override void Unload() {
-        Logger.Log("Origami: Paper stored for later use.");
+        Instance.Log.Log(LogLevel.Info, "Origami: Paper stored for later use.");
     }
 }

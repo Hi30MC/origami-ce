@@ -64,9 +64,9 @@ internal static class CompositionGlyph {
 
         if (first) //first half-cycle
         {
-            HexIndex holeA = part.InFrontBy(CompositionInputA);
-            HexIndex holeB = part.InFrontBy(CompositionInputB);
-            HexIndex iris = part.InFrontBy(CompositionOutput);
+            HexIndex holeA = part.GlobalPosFromLocal(CompositionInputA);
+            HexIndex holeB = part.GlobalPosFromLocal(CompositionInputB);
+            HexIndex iris = part.GlobalPosFromLocal(CompositionOutput);
             if (sim.FindAtom(iris).HasValue())
             { //iris full
                 return false;

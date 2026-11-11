@@ -59,9 +59,9 @@ internal static class AugmentedCompositionGlyph {
 
         if (first)
         {
-            HexIndex holeA = part.InFrontBy(AugmentedCompInputA);
-            HexIndex holeB = part.InFrontBy(AugmentedCompInputB);
-            HexIndex iris = part.InFrontBy(AugmentedCompOutput);
+            HexIndex holeA = part.GlobalPosFromLocal(AugmentedCompInputA);
+            HexIndex holeB = part.GlobalPosFromLocal(AugmentedCompInputB);
+            HexIndex iris = part.GlobalPosFromLocal(AugmentedCompOutput);
             AtomType bowlAtomType;
 
             if (sim.FindAtom(iris).HasValue())

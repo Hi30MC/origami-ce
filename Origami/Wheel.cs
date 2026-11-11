@@ -12,8 +12,8 @@ internal static class Wheels
     {
         FlemmingsWheel = new PartType
         {
-            baseTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/flemming_icon"), // Panel icon
-            hoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/flemming_icon"), // Hovered panel icon
+            iconTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/flemming_icon"), // Panel icon
+            iconHoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/flemming_icon"), // Hovered panel icon
             cost = 25,
             isUnique = true,
             layer = PartTypeLayer.Top,

@@ -15,8 +15,8 @@ internal static class Parts {
             isFullHexCover = true,
             glowTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/bent_glow"),
             strokeTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/bent_stroke"),
-            baseTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/composition_icon"),
-            hoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/composition_icon"),
+            iconTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/composition_icon"),
+            iconHoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/composition_icon"),
             glyphHexes = new HexIndex[]
             {
                 CompositionGlyph.CompositionInputA,
@@ -33,8 +33,8 @@ internal static class Parts {
             isFullHexCover = true,
             glowTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/lowc_glow"),
             strokeTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/lowc_stroke"),
-            baseTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/augmented_comp_icon"),
-            hoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/augmented_comp_icon"),
+            iconTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/augmented_comp_icon"),
+            iconHoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/augmented_comp_icon"),
             glyphHexes = new HexIndex[]
             {
                 AugmentedCompositionGlyph.AugmentedCompBowl,
@@ -52,8 +52,8 @@ internal static class Parts {
             isFullHexCover = true,
             glowTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/highc_glow"),
             strokeTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/highc_stroke"),
-            baseTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/high_regeneration_icon"),
-            hoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/high_regeneration_icon"),
+            iconTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/high_regeneration_icon"),
+            iconHoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/high_regeneration_icon"),
             glyphHexes = new HexIndex[]
             {
                 HighRegenerationGlyph.HighRegenerationBowlA,
@@ -72,8 +72,8 @@ internal static class Parts {
             isFullHexCover = true,
             glowTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/triple_glow"),
             strokeTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/triple_stroke"),
-            baseTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/low_regeneration_icon"),
-            hoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/low_regeneration_icon"),
+            iconTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/low_regeneration_icon"),
+            iconHoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/low_regeneration_icon"),
             glyphHexes = new HexIndex[]
             {
                 LowRegenerationGlyph.LowRegenerationBowlA,
@@ -91,8 +91,8 @@ internal static class Parts {
             isFullHexCover = true,
             glowTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/single_glow"),
             strokeTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/single_stroke"),
-            baseTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/translation_icon"),
-            hoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/translation_icon"),
+            iconTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/translation_icon"),
+            iconHoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/translation_icon"),
             glyphHexes = new HexIndex[]
             {
                 TranslationGlyph.TranslationBowl
@@ -107,11 +107,10 @@ internal static class Parts {
             isFullHexCover = true,
             glowTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/double_glow"),
             strokeTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/double_stroke"),
-            baseTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/sacrifice_icon"),
-            hoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/sacrifice_icon"),
+            iconTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/sacrifice_icon"),
+            iconHoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/sacrifice_icon"),
             glyphHexes = new HexIndex[]
             {
-                SacrificeGlyph.SacrificeArm,
                 SacrificeGlyph.SacrificeIO
             },
             permissionCategory = PuzzlePermissions.None,

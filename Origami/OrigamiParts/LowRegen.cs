@@ -52,7 +52,7 @@ internal static class LowRegenerationGlyph {
     {
         if (first)
         {
-            HexIndex iris = part.InFrontBy(LowRegenerationOutput);
+            HexIndex iris = part.GlobalPosFromLocal(LowRegenerationOutput);
 
             if (sim.FindAtom(iris).HasValue())
             { //iris full

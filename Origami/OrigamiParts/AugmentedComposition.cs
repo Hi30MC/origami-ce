@@ -1,6 +1,7 @@
 using System;
 using Quintessential;
 using OrigamiUtil;
+using Origami;
 
 namespace OrigamiParts;
 
@@ -79,33 +80,69 @@ internal static class AugmentedCompositionGlyph {
                 return false;
             }
 
-            bowlAtomType = sim.GetAtomReference(part, AugmentedCompBowl, [], true).GetOrDefault(out AtomReference temp) ? temp.atomType : Origami.Atoms.rei; // get bowl atom type, if any.
+            bowlAtomType = sim.GetAtomReference(part, AugmentedCompBowl, [], true).GetOrDefault(out AtomReference temp) ? temp.atomType : Atoms.rei; // get bowl atom type, if any.
             if (!GlyphLUT.CayleyTable.TryGetValue(new Tuple<AtomType, AtomType>(inputAtomB.atomType, bowlAtomType), out AtomType temp2))
             {
                 return false;
             }
 
-            if (!GlyphLUT.CayleyTable.TryGetValue(new Tuple<AtomType, AtomType>(inputAtomA.atomType, temp2), out AtomType output))
+            (Maybe<AtomType> maybeOutput, bool dup) = API.Compose(inputAtomA.atomType, temp2);
+
+            if (!maybeOutput.HasValue()) //no lookup
             {
+                if (!dup)
+                {
+                    return false;
+                } //nop
+                SolutionEditorScreen p_ses = (SolutionEditorScreen)sim.solutionEditor;
+                p_ses.HandleSimulationError(
+                    ((patch_Sim)(object)sim).simDeltaTime,
+                    Origami.Origami.Instance.Translate("parts.composition_error"),
+                    [HexGrid.standardGrid.ToPixelCoords(part.GlobalPosFromLocal(AugmentedCompInputB))]
+                );
                 return false;
             }
+            else
+            {
+                if (dup)
+                { //transmute B to output's opposite. this is definitionally not Rei, though we include it just in case. the default will be atomtypeA.
+                    inputAtomA.molecule.RemoveAtom(inputAtomA.pos);
+                    seb.DrawFallingAtom(inputAtomA);
+                    inputAtomB.molecule.ReplaceAtom(
+                        GlyphLUT.DualLUT.TryGetValue(maybeOutput.GetValue(), out AtomType dual)
+                            ? dual
+                            : inputAtomA.atomType,
+                        inputAtomB.pos);
+                    inputAtomB.atom.transmutationEffect = new TransmutationEffect(sim.solutionEditor, (TransmutationEffectRenderMode)1, inputAtomB.atomType, Assets.textures.atoms.projection_effect, 30f);
 
-            inputAtomA.molecule.RemoveAtom(inputAtomA.pos);
-            seb.DrawFallingAtom(inputAtomA);
-            inputAtomB.molecule.RemoveAtom(inputAtomB.pos);
-            seb.DrawFallingAtom(inputAtomB);
+                    sim.SpawnCollider(iris);
 
-            sim.SpawnColliderRelative(part, iris);
+                    // mark glyph to render and what to output
+                    pss.isProcessing = true;
+                    pss.processingAtoms = [maybeOutput.GetValue()];
+                    return true;
+                }
 
-            pss.isProcessing = true;
-            pss.processingAtoms = new AtomType[] { output };
-            return true;
+                // at this point, no rei in output, rei in output.
+                inputAtomA.molecule.RemoveAtom(inputAtomA.pos);
+                seb.DrawFallingAtom(inputAtomA);
+                inputAtomB.molecule.RemoveAtom(inputAtomB.pos);
+                seb.DrawFallingAtom(inputAtomB);
+
+                sim.SpawnCollider(iris);
+
+                // mark glyph to render and what to output
+                pss.isProcessing = true;
+                pss.processingAtoms = [Atoms.rei];
+                return true;
+            }
         }
         else if (pss.isProcessing)
         {
             sim.SpawnAtomRelative(pss.processingAtoms[0], part, AugmentedCompOutput);
             return true;
         }
+
         return false;
     }
 }

@@ -113,7 +113,7 @@ internal static class CompositionGlyph {
                         inputAtomB.pos);
                     inputAtomB.atom.transmutationEffect = new TransmutationEffect(sim.solutionEditor, (TransmutationEffectRenderMode)1, inputAtomB.atomType, Assets.textures.atoms.projection_effect, 30f);
 
-                    sim.SpawnColliderRelative(part, iris);
+                    sim.SpawnCollider(iris);
 
                     // mark glyph to render and what to output
                     pss.isProcessing = true;
@@ -127,7 +127,7 @@ internal static class CompositionGlyph {
                 inputAtomB.molecule.RemoveAtom(inputAtomB.pos);
                 seb.DrawFallingAtom(inputAtomB);
 
-                sim.SpawnColliderRelative(part, iris);
+                sim.SpawnCollider(iris);
 
                 // mark glyph to render and what to output
                 pss.isProcessing = true;

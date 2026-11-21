@@ -1,9 +1,42 @@
 using MonoMod.ModInterop;
+using Origami;
 using Quintessential;
 using System;
 using System.Linq;
 
 namespace OrigamiUtil;
+
+class API
+{
+    public static Tuple<Maybe<AtomType>, bool> Compose(AtomType a, AtomType b){
+        if (a.Id.namespc != "origami" || b.Id.namespc != "origami")
+        {
+            return new(MaybeHelper.empty, false); // not in origami mod
+        }
+
+        if (a == Atoms.rei || b == Atoms.rei)
+        {
+            if (a == b)
+            {
+                return new(MaybeHelper.empty, true); // both rei
+            }
+            return new(MaybeHelper.empty, false); // one rei
+        }
+
+        // 0 rei, in origami
+        if (GlyphLUT.CayleyTable.TryGetValue(new(b, a), out AtomType r)) {
+            if (r == Atoms.rei)
+            {
+                return new(r, false); //no need to dup, 1+1=2
+            }
+            else
+            {
+                return new(r, true); //need to dup, 1+1=1+1
+            }
+        }
+        return new(null, true); //well shit something went wrong, return same err
+    }
+}
 
 class ImportManager
 {
@@ -24,7 +57,8 @@ class ImportManager
         typeof(NeuvolicsAtoms).ModInterop();
     }
 
-    public static void ImportSennmetals() {
+    public static void ImportSennmetals()
+    {
         typeof(SennmetalsAtoms).ModInterop();
     }
 
@@ -39,7 +73,8 @@ class ImportManager
     }
 
     [ModImportName("Sennmetals.Atoms")]
-    public static class SennmetalsAtoms {
+    public static class SennmetalsAtoms
+    {
         public static Func<AtomType> GetTyphor;
         public static Func<AtomType> GetSordi;
         public static Func<AtomType> GetEitros;

@@ -1,6 +1,9 @@
 using System;
 using Quintessential;
 using OrigamiUtil;
+using Origami;
+using System.Collections.Generic;
+using System.Dynamic;
 
 namespace OrigamiParts;
 
@@ -81,23 +84,56 @@ internal static class CompositionGlyph {
                 return false;
             }
 
-            if (!GlyphLUT.CompositionLUT.TryGetValue(new Tuple<AtomType, AtomType>(inputAtomA.atomType, inputAtomB.atomType), out AtomType output))
-            {  // no matching (key, value) pair in the look-up table (LUT)
+            (Maybe<AtomType> maybeOutput, bool dup) = API.Compose(inputAtomA.atomType, inputAtomB.atomType);
+
+            if (!maybeOutput.HasValue()) //no lookup
+            {
+                if (!dup)
+                {
+                    return false;
+                } //nop
+                SolutionEditorScreen p_ses = (SolutionEditorScreen)sim.solutionEditor;
+                p_ses.HandleSimulationError(
+                    ((patch_Sim)(object)sim).simDeltaTime,
+                    Origami.Origami.Instance.Translate("parts.composition_error"),
+                    [HexGrid.standardGrid.ToPixelCoords(part.GlobalPosFromLocal(CompositionInputB))]
+                );
                 return false;
             }
+            else
+            {
+                if (dup)
+                { //transmute B to output's opposite. this is definitionally not Rei, though we include it just in case. the default will be atomtypeA.
+                    inputAtomA.molecule.RemoveAtom(inputAtomA.pos);
+                    seb.DrawFallingAtom(inputAtomA);
+                    inputAtomB.molecule.ReplaceAtom(
+                        GlyphLUT.DualLUT.TryGetValue(maybeOutput.GetValue(), out AtomType dual)
+                            ? dual
+                            : inputAtomA.atomType,
+                        inputAtomB.pos);
+                    inputAtomB.atom.transmutationEffect = new TransmutationEffect(sim.solutionEditor, (TransmutationEffectRenderMode)1, inputAtomB.atomType, Assets.textures.atoms.projection_effect, 30f);
 
-            // if all checks pass, remove input atoms
-            inputAtomA.molecule.RemoveAtom(inputAtomA.pos);
-            seb.DrawFallingAtom(inputAtomA);
-            inputAtomB.molecule.RemoveAtom(inputAtomB.pos);
-            seb.DrawFallingAtom(inputAtomB);
+                    sim.SpawnColliderRelative(part, iris);
 
-            sim.SpawnColliderRelative(part, iris);
+                    // mark glyph to render and what to output
+                    pss.isProcessing = true;
+                    pss.processingAtoms = [maybeOutput.GetValue()];
+                    return true;
+                }
 
-            // mark glyph to render and what to output
-            pss.isProcessing = true;
-            pss.processingAtoms = new AtomType[] { output };
-            return true;
+                // at this point, no rei in output, rei in output.
+                inputAtomA.molecule.RemoveAtom(inputAtomA.pos);
+                seb.DrawFallingAtom(inputAtomA);
+                inputAtomB.molecule.RemoveAtom(inputAtomB.pos);
+                seb.DrawFallingAtom(inputAtomB);
+
+                sim.SpawnColliderRelative(part, iris);
+
+                // mark glyph to render and what to output
+                pss.isProcessing = true;
+                pss.processingAtoms = [Atoms.rei];
+                return true;
+            }
         }
         else if (pss.isProcessing)
         {   // add atom to sim on the second half-cycle

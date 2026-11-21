@@ -80,12 +80,12 @@ internal static class AugmentedCompositionGlyph {
             }
 
             bowlAtomType = sim.GetAtomReference(part, AugmentedCompBowl, [], true).GetOrDefault(out AtomReference temp) ? temp.atomType : Origami.Atoms.rei; // get bowl atom type, if any.
-            if (!GlyphLUT.CompositionLUT.TryGetValue(new Tuple<AtomType, AtomType>(inputAtomB.atomType, bowlAtomType), out AtomType temp2))
+            if (!GlyphLUT.CayleyTable.TryGetValue(new Tuple<AtomType, AtomType>(inputAtomB.atomType, bowlAtomType), out AtomType temp2))
             {
                 return false;
             }
 
-            if (!GlyphLUT.CompositionLUT.TryGetValue(new Tuple<AtomType, AtomType>(inputAtomA.atomType, temp2), out AtomType output))
+            if (!GlyphLUT.CayleyTable.TryGetValue(new Tuple<AtomType, AtomType>(inputAtomA.atomType, temp2), out AtomType output))
             {
                 return false;
             }

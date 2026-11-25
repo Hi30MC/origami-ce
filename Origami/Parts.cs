@@ -7,21 +7,22 @@ namespace Origami;
 internal static class Parts {
 
     public static PartType Composition, AugmentedComposition, HighRegeneration, LowRegeneration, Translation, Sacrifice;
+    public static Texture io_shadow = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/io_shadow");
 
     public static void AddPartTypes() {
         Composition = new()
         {
             cost = 15,
             isFullHexCover = true,
-            glowTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/bent_glow"),
-            strokeTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/bent_stroke"),
+            glowTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/quad_glow"),
+            strokeTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/quad_stroke"),
             iconTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/composition_icon"),
             iconHoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/composition_icon"),
             glyphHexes = new HexIndex[]
             {
                 CompositionGlyph.CompositionInputA,
                 CompositionGlyph.CompositionInputB,
-                CompositionGlyph.CompositionOutput
+                CompositionGlyph.CompositionOutput,
             },
             permissionCategory = PuzzlePermissions.None,
             CustomPermissionCheck = perms => perms.Contains(Origami.Instance.GetIdentifier("composition"))
@@ -31,8 +32,8 @@ internal static class Parts {
         {
             cost = 20,
             isFullHexCover = true,
-            glowTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/lowc_glow"),
-            strokeTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/lowc_stroke"),
+            glowTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/pent_glow"),
+            strokeTexture = AssetLoaderHelper.LoadTexture("textures/select/Hi30MC/Origami/pent_stroke"),
             iconTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/augmented_comp_icon"),
             iconHoverTexture = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/augmented_comp_icon"),
             glyphHexes = new HexIndex[]

@@ -2,16 +2,31 @@ using System;
 using Quintessential;
 using OrigamiUtil;
 using Origami;
+// using Tweakaroo;
 
 namespace OrigamiParts;
 
-internal static class AugmentedCompositionGlyph {
+internal static class AugmentedCompositionGlyph
+{
 
-    public static readonly HexIndex AugmentedCompInputA = new(-1, 0);
-    public static readonly HexIndex AugmentedCompInputB = new(0, 0);
-    public static readonly HexIndex AugmentedCompBowl = new(-1, 2);
-    public static readonly HexIndex AugmentedCompOutput = new(0, 1);
-    public static readonly Texture AugmentedCompBase = AssetLoaderHelper.LoadTexture("textures/parts/Hi30MC/Origami/lowc_base");
+    public static readonly HexIndex AugmentedCompInputA = new(0, 0);
+    public static readonly HexIndex AugmentedCompInputB = new(1, 0);
+    public static readonly HexIndex AugmentedCompBowl = new(0, 2);
+    public static readonly HexIndex AugmentedCompOutput = new(1, 1);
+    public static readonly LightDirTextures AugmentedCompBase = AssetLoaderHelper.LoadLightDir("textures/parts/Hi30MC/Origami/aug_comp");
+
+    // [Tweak("Test Int")]
+    // [TweakSlider(-200f, 200f, true)]
+    // private static readonly float posx = 0f;
+    // [Tweak("Test Int")]
+    // [TweakSlider(-200f, 200f, true)]
+    // private static readonly float posy = 0f;
+    // [Tweak("Test Int")]
+    // [TweakSlider(-200f, 200f, true)]
+    // private static readonly float rotx = 41f;
+    // [Tweak("Test Int")]
+    // [TweakSlider(-200f, 200f, true)]
+    // private static readonly float roty = 49f;
 
     public static void Render(Part part, Vector2 pos, SolutionEditorBase editor, PartRenderer renderer)
     {
@@ -19,20 +34,21 @@ internal static class AugmentedCompositionGlyph {
         IntermediatePartState uco = editor.GetIntermState(part, pos);
         float time = editor.GetCycleTime();
 
-        Vector2 centre = AugmentedCompBase.GetHalfSizeRounded();
-        renderer.RenderBase(AugmentedCompBase, new Vector2(-1, -1), centre, 0f);
+        //render i/o for shadow before base
+        renderer.RenderShadowCircle(Parts.io_shadow, AugmentedCompInputA, 0);
+        renderer.RenderShadowCircle(Parts.io_shadow, AugmentedCompInputB, 0);
+        renderer.RenderRotating(Parts.io_shadow, AugmentedCompOutput, Vector2.Zero);
 
-        renderer.RenderShadowCircle(Assets.textures.parts.projection_glyph.quicksilver_input, AugmentedCompInputA, 0);
-        renderer.RenderShadowCircle(Assets.textures.parts.projection_glyph.quicksilver_input, AugmentedCompInputB, 0);
+        //render base
+        // renderer.RenderTrackLights(AugmentedCompBase, new(0,0), new(posx, posy), new(rotx, roty), 0);
+        renderer.RenderTrackLights(AugmentedCompBase, new(0,0), new(0,    0),    new(41,   49),   0);
 
-        renderer.RenderRotating(Assets.textures.parts.calcinator_bowl, AugmentedCompBowl, Vector2.Zero);
 
         int IrisFrame = 15;
         bool AfterIrisOpens = false;
         Molecule RisingAtom = null;
         Vector2 RisingOffset = uco.pos + HexGrid.standardGrid.ToPixelCoords(AugmentedCompOutput).Rotated(uco.rotation);
 
-        renderer.RenderRotating(Assets.textures.parts.animismus.output_under_iris, AugmentedCompOutput, Vector2.Zero);
 
         if (pss.isProcessing)
         {
@@ -46,7 +62,7 @@ internal static class AugmentedCompositionGlyph {
         }
 
         renderer.RenderUpright(Assets.textures.parts.iris_full[IrisFrame], AugmentedCompOutput, Vector2.Zero);
-        renderer.RenderRotating(Assets.textures.parts.animismus.output_above_iris, AugmentedCompOutput, Vector2.Zero);
+        // renderer.RenderRotating(Assets.textures.parts.animismus.output_above_iris, AugmentedCompOutput, Vector2.Zero);
 
         if (pss.isProcessing && AfterIrisOpens)
         {

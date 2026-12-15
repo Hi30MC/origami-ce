@@ -269,7 +269,7 @@ public static class GlyphLUT {
             TranslationLUT.Add(ImportManager.NeuvolicsAtoms.GetIridium(), Atoms.reyja);
             TranslationLUT.Add(ImportManager.NeuvolicsAtoms.GetMitrum(), Atoms.nazum);
             TranslationLUT.Add(ImportManager.NeuvolicsAtoms.GetTaceum(), Atoms.lua);
-            TranslationLUT.Add(ImportManager.NeuvolicsAtoms.GetAzulum(), Atoms.lono);
+            TranslationLUT.Add(ImportManager.NeuvolicsAtoms.GetAzulum(), Atoms.maru);
             TranslationLUT.Add(ImportManager.NeuvolicsAtoms.GetZephiron(), Atoms.rei);
             TranslationLUT.Add(Atoms.reyja, ImportManager.NeuvolicsAtoms.GetIridium());
             TranslationLUT.Add(Atoms.nazum, ImportManager.NeuvolicsAtoms.GetMitrum());

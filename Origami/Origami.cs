@@ -46,6 +46,10 @@ internal class Origami : QuintessentialMod {
         }
         if (NeuvolicsLoaded && SennmetalsLoaded) Parts.Translation.description = Translations.Translate("Translates between orisenneuvolic pairs");
         GlyphLUT.GenerateLUTs();
+
+        ImportManager.ImportStickyFixes();
+        ImportManager.StickyFixesAPI.GetDisposalErrorLUT().Add(Atoms.homonculum, Origami.Instance.Translate("parts.disposal_error"));
+
         Instance.Log.Log(LogLevel.Info, "Origami: Paper types diversified.");
     }
     public override void FinaliseContent() { }

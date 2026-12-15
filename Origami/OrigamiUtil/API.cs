@@ -2,6 +2,7 @@ using MonoMod.ModInterop;
 using Origami;
 using Quintessential;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace OrigamiUtil;
@@ -52,6 +53,11 @@ class ImportManager
         ImportSennmetals();
     }
 
+    public static void ImportStickyFixes()
+    {
+        typeof(StickyFixesAPI).ModInterop();
+    }
+
     public static void ImportNeuvolics()
     {
         typeof(NeuvolicsAtoms).ModInterop();
@@ -60,6 +66,11 @@ class ImportManager
     public static void ImportSennmetals()
     {
         typeof(SennmetalsAtoms).ModInterop();
+    }
+
+    [ModImportName("StickyFixes.API")]
+    public static class StickyFixesAPI {
+        public static Func<Dictionary<AtomType, string>> GetDisposalErrorLUT;
     }
 
     [ModImportName("Neuvolics.Atoms")]

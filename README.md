@@ -42,7 +42,7 @@ In the following documentation, we refer to the atoms by their number for brevit
 
 A(f,g): (f,g) ↦ k where k is according to the [Cayley graph of the alternating group A₄](<https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Alternating_group_4%3B_Cayley_table%3B_numbers.svg/960px-Alternating_group_4%3B_Cayley_table%3B_numbers.svg.png>)
 
-B(f, g; h): (f, g, h) ↦ A(f,A(g,h))
+B(f, g; h): (f, g, h) ↦ A(f,A(h,g))
 
 C(f, g, h): (f, g, h) ↦ k where f, g, h are in {1, 7, 16, 23} and k is the element {1, 7, 16, 23} \ {f, g, h}. Example: C(1, 16, 23) = 7.
 
@@ -50,9 +50,9 @@ D(f, g): (f, g) ↦ k where f, g are in one of {1, 3, 4}, {1. 8, 12}, {1, 11, 19
 
 # Glyph list
 
-Composition: takes f, g as inputs and outputs A(f, g).
+Composition: takes f, g as near and far inputs respectively and outputs A(f, g).
 
-Augmented Composition: takes f, g as inputs, h as a bowl, then outputs B(f, g; h).
+Augmented Composition: takes f, g as near and far inputs, h as a bowl, then outputs B(f, g; h) = A(f,A(h,g)).
 
 High Retrieval takes f, g, h as bowls, outputs C(f, g, h).
 

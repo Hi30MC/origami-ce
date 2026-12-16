@@ -59,7 +59,7 @@
       },
       "augmented_composition" : {
         "" : "Glyph of Augmented Composition",
-        "description" : "Composes two orimetals according to the Cayley table of A4, augmented by the atom in the bowl. This performs C(a,C(b,c)) where C is the Cayley table. If the bowl is empty, the glyph defaults to Rei."
+        "description" : "Composes two orimetals according to the Cayley table of A4, augmented by the atom in the bowl. This performs C(a,C(c,b)) where C is the Cayley table. If the bowl is empty, the glyph defaults to Rei."
       },
       "high_regeneration" : {
         "" : "Glyph of High Regeneration",

@@ -14,6 +14,14 @@ internal static class CompositionGlyph {
     public static readonly HexIndex CompositionInputB = new(0, 0);
     public static readonly HexIndex CompositionOutput = new(0, 1);
     public static readonly LightDirTextures CompositionBase = AssetLoaderHelper.LoadLightDir("textures/parts/Hi30MC/Origami/composition");
+    public static readonly Tip tip = new()
+    {
+        id = "composition_glyph",
+        name = Origami.Origami.Instance.Translate("tips.composition.name"),
+        description = Origami.Origami.Instance.Translate("tips.composition.desc"),
+        fileName = "composition",
+        simulationOffset = HexGrid.standardGrid.ToPixelCoords(new HexIndex(2, -2)),
+    };
 
     // [Tweak("Test Int")]
     // [TweakSlider(-200f, 200f, true)]

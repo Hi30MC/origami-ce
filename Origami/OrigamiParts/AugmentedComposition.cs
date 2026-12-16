@@ -14,6 +14,14 @@ internal static class AugmentedCompositionGlyph
     public static readonly HexIndex AugmentedCompBowl = new(0, 2);
     public static readonly HexIndex AugmentedCompOutput = new(1, 1);
     public static readonly LightDirTextures AugmentedCompBase = AssetLoaderHelper.LoadLightDir("textures/parts/Hi30MC/Origami/aug_comp");
+    public static readonly Tip tip = new()
+    {
+        id = "augmented_composition_glyph",
+        name = Origami.Origami.Instance.Translate("tips.augcomp.name"),
+        description = Origami.Origami.Instance.Translate("tips.augcomp.desc"),
+        fileName = "augmented_composition",
+        simulationOffset = HexGrid.standardGrid.ToPixelCoords(new HexIndex(2, 0)),
+    };
 
     // [Tweak("Test Int")]
     // [TweakSlider(-200f, 200f, true)]

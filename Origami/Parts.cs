@@ -25,7 +25,8 @@ internal static class Parts {
                 CompositionGlyph.CompositionOutput,
             },
             permissionCategory = PuzzlePermissions.None,
-            CustomPermissionCheck = perms => perms.Contains(Origami.Instance.GetIdentifier("composition"))
+            CustomPermissionCheck = perms => perms.Contains(Origami.Instance.GetIdentifier("composition")),
+            tip = CompositionGlyph.tip,
         };
 
         AugmentedComposition = new()
@@ -44,7 +45,8 @@ internal static class Parts {
                 AugmentedCompositionGlyph.AugmentedCompOutput
             },
             permissionCategory = PuzzlePermissions.None,
-            CustomPermissionCheck = perms => perms.Contains(Origami.Instance.GetIdentifier("augmented_composition"))
+            CustomPermissionCheck = perms => perms.Contains(Origami.Instance.GetIdentifier("augmented_composition")),
+            tip = AugmentedCompositionGlyph.tip,
         };
 
         HighRegeneration = new()

@@ -97,6 +97,16 @@
       "translation": "Glyph of Translation",
       "flemmings_wheel": "Flemming's Wheel",
       "sacrifice": "Glyph of Sacrifice",
-    }
+    },
+    "tips" : {
+      "composition": {
+        "name" : "Glyph of Composition",
+        "desc" : "The Glyph of Composition composes two orimetals according to the Cayley table of A4, returning the output and its residue. The output is determined by looking at the near input's row and far input's column, and the residue is the inverse element of the output. For transmutations that result in Rei, no residue is left as it is its own inverse. Transmutations that intake Rei are invalid.",
+      },
+      "augcomp" : {
+        "name" : "Glyph of Augmented Composition",
+        "desc" : "The Glyph of Augmented Composition composes two orimetals according to the Cayley table of A4, augmented by the atom in the bowl. This is equivalent of first finding the element at the bowl's row and the far input's column then composing the main result with the near input's row. Using the notation of C(row,column), Augmented Composition computes C(near, C(bowl,far)) . If the bowl is empty, the glyph defaults to Rei. The same residue rules from Composition apply."
+      },
+    },
   }
 }

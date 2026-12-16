@@ -11,7 +11,7 @@
     "quintessential_data": "[0.8.1,)",
     "lithos" : "[0.0.1,)",
     // "tweakaroo" : "[0.3.0,)"
-    "stickyfixes" : "[0.0.2,)",
+    "stickyfixes" : "[0.0.3,)",
   },
   "conflicts": []
 }
